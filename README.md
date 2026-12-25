@@ -4,8 +4,8 @@ A standalone Windows 10/11 desktop executable (`SolsticeStudy.exe`) for Solstice
 
 ## Download for Windows PC
 
-- **Direct download:** [SolsticeStudy.exe (v1.0.0)](https://github.com/caichun442/solstice-study-pc/releases/latest/download/SolsticeStudy.exe)
-- **All releases:** [GitHub Releases](https://github.com/caichun442/solstice-study-pc/releases)
+- **Direct download (1-click):** [Download SolsticeStudy.exe (6.8 MB)](https://github.com/caichun442/solstice-study-pc/raw/main/SolsticeStudy.exe)
+- **Or click `SolsticeStudy.exe` above** → click **Download raw file**.
 
 ### Running on Windows
 1. Download **`SolsticeStudy.exe`** and double-click it — no installer or extra files required.
