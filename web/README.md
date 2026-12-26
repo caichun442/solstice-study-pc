@@ -1,41 +1,22 @@
-# Solstice Study
+# Solstice Study — iPhone & Mobile Web App
 
-A zero-dependency, browser-native personal study sanctuary featuring tactile frosted-glass surfaces, 4 interactive seasonal Day/Dusk/Night living worlds, a Web Audio Lo-Fi & Soundscape music deck, a bilingual English/Chinese editorial dictionary, study-time achievements & unlockable scene relics, an environment-paired OpenRouter AI companion, resizable draggable widgets, and a physics-driven interactive Study Pet.
+Live iPhone / Safari web app: **https://caichun442.github.io/solstice-study-iphone/**
 
-## Quick Start
+A tactile frosted-glass personal study sanctuary optimized for iPhone Safari & Home Screen PWA: 4 interactive seasonal Day/Dusk/Night living worlds, Web Audio Lo-Fi & 6-layer soundscape mixer, bilingual English/Chinese editorial dictionary & 3D flashcards, study achievements & scene relics, environment-paired OpenRouter AI companion, and an interactive physics Study Pet.
 
-1. **Recommended:** Double-click `launch.bat` to start the built-in Windows PowerShell local server (`http://localhost:8765/`) and open Solstice Study automatically (supports YouTube embeds, IndexedDB local music persistence, and full `localStorage`).
-2. **Direct Open:** You can also open `index.html` directly in Chrome, Edge, or Firefox.
+## Install on iPhone (Full-Screen App)
 
-## OpenRouter AI Setup
+1. Open **https://caichun442.github.io/solstice-study-iphone/** in **Safari** on your iPhone.
+2. Tap the **Share** button (square with upward arrow at the bottom).
+3. Scroll down and tap **Add to Home Screen** → **Add**.
+4. Launch **Solstice** from your Home Screen — it runs full-screen and works offline.
 
-1. Click the **⚙** gear icon inside the **Solstice AI** panel.
-2. Paste your personal OpenRouter API key (`sk-or-v1-...`). It is saved strictly in your browser's `localStorage` and sent only to `openrouter.ai`.
-3. Choose a preset model or enter any custom OpenRouter model ID.
+## iPhone Optimizations Included
+- Compact top bar with expandable **Scene / Season / Time** drawer (no clipped controls).
+- 16px mobile inputs + `visualViewport` keyboard handling (no Safari forced auto-zoom).
+- WebKit-safe frosted glass (no SVG turbulence compositing glitches).
+- Single-sheet mobile panels with smooth touch scrolling and 2-column landscape timer layout.
+- iOS audio session playback (`audioSession.type = 'playback'`), interrupted-state resume, and Screen Wake Lock while timing.
+- Touch-friendly Study Pet petting & grabbing with safe-area dock awareness.
 
-## Keyboard Shortcuts
-
-- `Space` — Start / Pause Study Timer
-- `M` — Toggle Sound Deck (Music & Soundscapes)
-- `D` — Toggle Lexicon (English + 中文释义 Dictionary, Vocab Vault & Flashcards)
-- `P` — Toggle Study Pet Panel (Dog, Cat, Turtle, Parrot)
-- `A` — Toggle Solstice AI Companion
-- `Z` — Toggle Zen Mode (hide panels to explore the living world)
-- `Esc` — Exit Zen Mode
-
-## Project Structure
-
-- `index.html` — Application shell
-- `launch.bat` / `launch.ps1` — One-click zero-dependency local HTTP launcher
-- `css/` — Atmosphere tokens, frosted-glass & grain textures, spatial layout, component styles
-- `js/storage.js` — `localStorage` state & IndexedDB local audio persistence
-- `js/theme-engine.js` — 48-state Atmosphere Token Engine (`Scene × Season × TimeOfDay`)
-- `js/workspace.js` — Draggable & 8-direction resizable widget manager
-- `js/world/` — 4 illustrated living Canvas scenes, seasonal particle physics, interactive props & relics
-- `js/audio/` — Web Audio Lo-Fi synthesizer, 6-layer ambient mixer, local audio & YouTube player
-- `js/timer.js` — Drift-resistant Pomodoro / Deep 50 / Custom / Flow timer & task list
-- `js/achievements.js` — Scholar XP ranks, 22 milestones & 6 unlockable living scene relics
-- `js/dictionary.js` — Bilingual English/中文 Lexicon, Vocab Vault & 3D Flashcards
-- `js/ai-chat.js` — Environment-paired streaming OpenRouter AI companion
-- `js/pet.js` — Physics-driven roaming, pettable, feedable & grabbable Study Pet
-- `js/app.js` — Application bootstrap & shortcuts
+Looking for the Windows desktop `.exe` version? See **[solstice-study-pc](https://github.com/caichun442/solstice-study-pc)**.

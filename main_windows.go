@@ -67,7 +67,7 @@ func main() {
 		AutoFocus: true,
 		DataPath:  getDataDir(),
 		WindowOptions: webview2.WindowOptions{
-			Title:  "Solstice Study — Living Focus Sanctuary",
+			Title:  "Focus — Study Timer",
 			Width:  1320,
 			Height: 840,
 			IconId: 1,

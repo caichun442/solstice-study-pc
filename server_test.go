@@ -19,12 +19,14 @@ func TestEmbeddedServerServesAppAssets(t *testing.T) {
 		wantTypeSub string
 		wantBodySub string
 	}{
-		{"", "text/html", "Solstice Study"},
-		{"index.html", "text/html", "btn-mobile-atmo"},
+		{"", "text/html", "Focus — Study Timer"},
+		{"index.html", "text/html", "main-menu-overlay"},
 		{"css/layout.css", "text/css", "top-bar-controls"},
 		{"css/textures.css", "text/css", "webkit-touch-callout"},
 		{"js/app.js", "javascript", "Solstice.ThemeEngine.init"},
-		{"manifest.json", "application/json", "Solstice"},
+		{"js/settings.js", "javascript", "Solstice.Settings"},
+		{"js/i18n.js", "javascript", "zh-TW"},
+		{"manifest.json", "application/json", "Focus"},
 		{"icons/icon-192.png", "image/png", ""},
 	}
 

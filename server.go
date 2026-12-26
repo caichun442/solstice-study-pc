@@ -7,7 +7,9 @@ import (
 	"mime"
 	"net"
 	"net/http"
+	"os"
 	"path"
+	"path/filepath"
 	"strings"
 	"time"
 )
@@ -24,16 +26,32 @@ func init() {
 	_ = mime.AddExtensionType(".woff2", "font/woff2")
 }
 
-func newWebHandler() (http.Handler, error) {
+func resolveWebFileServer() (http.Handler, error) {
+	// If a local web/ folder sits right next to SolsticeStudy.exe, serve it live
+	// so local updates show immediately; otherwise fall back to the embedded web/ bundle.
+	if exePath, err := os.Executable(); err == nil {
+		localWeb := filepath.Join(filepath.Dir(exePath), "web")
+		if info, statErr := os.Stat(filepath.Join(localWeb, "index.html")); statErr == nil && !info.IsDir() {
+			return http.FileServer(http.Dir(localWeb)), nil
+		}
+	}
 	sub, err := fs.Sub(embeddedWeb, "web")
 	if err != nil {
 		return nil, err
 	}
-	fileServer := http.FileServer(http.FS(sub))
+	return http.FileServer(http.FS(sub)), nil
+}
+
+func newWebHandler() (http.Handler, error) {
+	fileServer, err := resolveWebFileServer()
+	if err != nil {
+		return nil, err
+	}
 
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		// Prevent stale browser/WebView cache when launching an updated .exe
-		w.Header().Set("Cache-Control", "no-cache")
+		// Prevent stale browser/WebView cache when launching an updated .exe or local web files
+		w.Header().Set("Cache-Control", "no-store, no-cache, must-revalidate")
+		w.Header().Set("Pragma", "no-cache")
 		if r.URL.Path == "/" || r.URL.Path == "" {
 			r = r.Clone(r.Context())
 			r.URL.Path = "/"
