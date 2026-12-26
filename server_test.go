@@ -20,10 +20,11 @@ func TestEmbeddedServerServesAppAssets(t *testing.T) {
 		wantBodySub string
 	}{
 		{"", "text/html", "Focus — Study Timer"},
-		{"index.html", "text/html", "main-menu-overlay"},
+		{"index.html", "text/html", "btn-fullscreen"},
 		{"css/layout.css", "text/css", "top-bar-controls"},
 		{"css/textures.css", "text/css", "webkit-touch-callout"},
 		{"js/app.js", "javascript", "Solstice.ThemeEngine.init"},
+		{"js/workspace.js", "javascript", "toggleFullscreen"},
 		{"js/settings.js", "javascript", "Solstice.Settings"},
 		{"js/i18n.js", "javascript", "zh-TW"},
 		{"manifest.json", "application/json", "Focus"},

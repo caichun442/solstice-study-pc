@@ -82,6 +82,14 @@ func main() {
 	defer w.Destroy()
 
 	w.SetSize(1320, 840, webview2.HintNone)
+
+	// Bind native borderless Win32 fullscreen controls for the PC desktop app
+	fsCtrl := newFullscreenController(uintptr(w.Window()))
+	w.Init(`window.__SOLSTICE_DESKTOP__ = true;`)
+	_ = w.Bind("solsticeDesktopSetFullscreen", fsCtrl.SetFullscreen)
+	_ = w.Bind("solsticeDesktopToggleFullscreen", fsCtrl.ToggleFullscreen)
+	_ = w.Bind("solsticeDesktopIsFullscreen", fsCtrl.IsFullscreen)
+
 	w.Navigate(url)
 	w.Run()
 }
